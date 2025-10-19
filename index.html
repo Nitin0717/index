@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ask Question</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100vh;
+            max-width: 600px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 26px;
+            font-weight: 650;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            
+            font-size: 14px;
+            margin-bottom: 30px;
+            color: #7f8c8d;
+        }
+
+        .input-wrapper {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        input {
+            font-size: 16px;
+            border: 2px solid #e0e6ed;
+            border-radius: 8px;
+            width: 100%;
+            padding: 15px 16px;
+            outline: none;
+            transition: all 0.3s ease;
+            color: #2c3e50;
+        }
+
+        input:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        input::placeholder {
+            color: #c5ccd0;
+        }
+
+        .suggestions-container {
+            position: absolute;
+            top: 100%;
+            background-color: #fff;
+            border: 2px solid #e0e6ed;
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+            z-index: 10;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .suggestion-item {
+            padding: 14px 16px;
+            cursor: pointer;
+            border-bottom: 1px solid #f0f0f0;
+            transition: all 0.2s ease;
+            font-size: 14px;
+            color: #2c3e50;
+        }
+
+         .suggestions-container.show {
+            display: block;
+        }
+
+
+        .suggestion-item:last-child {
+            border-bottom: none;
+        }
+
+        .suggestion-item:hover {
+            color: #3498db;
+            padding-left: 20px;
+            background-color: #ecf0f1;
+        }
+
+        .suggestion-item:active {
+            background-color: #d5dbdb;
+        }
+
+        .suggestions-container::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .suggestions-container::-webkit-scrollbar-thumb {
+        border-radius: 3px;
+            background: #bdc3c7;
+        }
+
+        .suggestions-container::-webkit-scrollbar-thumb:hover {
+            background: #95a5a6;
+        }
+
+        .suggestions-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Ask Question</h1>
+
+        <div class="input-wrapper">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Ask anything. type @ for mentions and / for shortcuts."
+            >
+            <div id="suggestionsContainer" class="suggestions-container"></div>
+        </div>
+    </div>
+
+    <script>
+        const suggestions = [
+            "difference between lazy loading vs code splitting",
+            "difference between lazy loading vs react fiber",
+            "difference between lazy loading vs memo hook",
+            "difference between lazy loading vs callback hook",
+            "difference between lazy loading vs prefetching",
+            "difference between lazy loading vs eager loading",
+            "difference between async vs await",
+            "difference between var vs let vs const",
+            "difference between useEffect vs useLayoutEffect",
+            "difference between useCallback vs useMemo",
+            "difference between shallow copy vs deep copy",
+            "difference between map vs filter",
+            "difference between promise vs async await",
+            "difference between class vs functional components",
+            "difference between state vs props",
+        ];
+
+        const inputElement = document.getElementById("searchInput");
+        const suggestionsContainer = document.getElementById("suggestionsContainer");
+
+        function showSuggestions(query) {
+            suggestionsContainer.innerHTML = "";
+
+            if (!query) {
+                suggestionsContainer.classList.remove("show");
+                return;
+            }
+
+            const filteredSuggestions = suggestions.filter(item =>
+                item.toLowerCase().includes(query.toLowerCase())
+            );
+
+            if (filteredSuggestions.length === 0) {
+                suggestionsContainer.classList.remove("show");
+                return;
+            }
+
+            suggestionsContainer.classList.add("show");
+
+            filteredSuggestions.forEach(item => {
+                const div = document.createElement("div");
+                div.className = "suggestion-item";
+                div.textContent = item;
+                div.addEventListener("click", () => {
+                    inputElement.value = item;
+                    suggestionsContainer.classList.remove("show");
+                });
+                suggestionsContainer.appendChild(div);
+            });
+        }
+
+        inputElement.addEventListener("input", (e) => {
+            showSuggestions(e.target.value);
+        });
+
+        inputElement.addEventListener("focus", () => {
+            if (inputElement.value) {
+                showSuggestions(inputElement.value);
+            }
+        });
+
+        document.addEventListener("click", (e) => {
+            if (e.target !== inputElement && e.target !== suggestionsContainer) {
+                suggestionsContainer.classList.remove("show");
+            }
+        });
+    </script>
+</body>
+</html>
